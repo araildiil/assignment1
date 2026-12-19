@@ -6,25 +6,24 @@ import (
 	"strings"
 )
 
-// Run starts the library console menu (L7).
-// It returns when the user chooses 0 (Back).
-func Run(in *bufio.Reader) {
+
+func Run(reader *bufio.Reader) {
 	lib := NewLibrary()
 
 	for {
 		fmt.Println()
 		fmt.Println("=== Library ===")
 		fmt.Println("1. Add book  2. Borrow  3. Return  4. List available  0. Back")
-		choice, ok := readLine(in, "> ")
+		choice, ok := readLine(reader, "> ")
 		if !ok {
 			return
 		}
 
 		switch choice {
 		case "1":
-			id, _ := readLine(in, "ID: ")
-			title, _ := readLine(in, "Title: ")
-			author, _ := readLine(in, "Author: ")
+			id, _ := readLine(reader, "ID: ")
+			title, _ := readLine(reader, "Title: ")
+			author, _ := readLine(reader, "Author: ")
 			if id == "" {
 				fmt.Println("Error: ID must not be empty")
 				continue
@@ -36,14 +35,14 @@ func Run(in *bufio.Reader) {
 				fmt.Println("Book added.")
 			}
 		case "2":
-			id, _ := readLine(in, "ID: ")
+			id, _ := readLine(reader, "ID: ")
 			if err := lib.BorrowBook(id); err != nil {
 				fmt.Println("Error:", err)
 			} else {
 				fmt.Println("Book borrowed.")
 			}
 		case "3":
-			id, _ := readLine(in, "ID: ")
+			id, _ := readLine(reader, "ID: ")
 			if err := lib.ReturnBook(id); err != nil {
 				fmt.Println("Error:", err)
 			} else {
@@ -65,11 +64,10 @@ func Run(in *bufio.Reader) {
 	}
 }
 
-// readLine prints a prompt and reads one trimmed line.
-// ok is false when the input has ended.
-func readLine(in *bufio.Reader, prompt string) (string, bool) {
+
+func readLine(reader *bufio.Reader, prompt string) (string, bool) {
 	fmt.Print(prompt)
-	line, err := in.ReadString('\n')
+	line, err := reader.ReadString('\n')
 	text := strings.TrimSpace(line)
 	if err != nil && text == "" {
 		return "", false
