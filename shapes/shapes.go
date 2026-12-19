@@ -5,13 +5,11 @@ import (
 	"math"
 )
 
-// Shape is anything that can report its area and perimeter (S1).
 type Shape interface {
 	Area() float64
 	Perimeter() float64
 }
 
-// Rectangle, Circle, Square and Triangle each implement Shape (S2).
 type Rectangle struct {
 	Width, Height float64
 }
@@ -37,7 +35,6 @@ func (c Circle) Perimeter() float64 { return 2 * math.Pi * c.Radius }
 func (s Square) Area() float64      { return s.Side * s.Side }
 func (s Square) Perimeter() float64 { return 4 * s.Side }
 
-// Area uses Heron's formula: sqrt(p*(p-a)*(p-b)*(p-c)), p = half the perimeter.
 func (t Triangle) Area() float64 {
 	p := t.Perimeter() / 2
 	return math.Sqrt(p * (p - t.SideA) * (p - t.SideB) * (p - t.SideC))
@@ -45,7 +42,6 @@ func (t Triangle) Area() float64 {
 
 func (t Triangle) Perimeter() float64 { return t.SideA + t.SideB + t.SideC }
 
-// shapeName returns the name of the concrete type behind a Shape.
 func shapeName(s Shape) string {
 	switch s.(type) {
 	case Rectangle:
@@ -61,7 +57,6 @@ func shapeName(s Shape) string {
 	}
 }
 
-// Run stores one shape of each kind in a []Shape and prints them (S3).
 func Run() {
 	shapeList := []Shape{
 		Rectangle{Width: 3, Height: 4},

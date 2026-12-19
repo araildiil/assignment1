@@ -13,7 +13,7 @@ import (
 )
 
 func main() {
-	in := bufio.NewReader(os.Stdin)
+	reader := bufio.NewReader(os.Stdin)
 
 	for {
 		fmt.Println()
@@ -21,23 +21,22 @@ func main() {
 		fmt.Println("1. Library  2. Shapes  3. Company  4. Bank  0. Exit")
 		fmt.Print("> ")
 
-		line, err := in.ReadString('\n')
+		line, err := reader.ReadString('\n')
 		choice := strings.TrimSpace(line)
 		if err != nil && choice == "" {
-			// End of input (for example Ctrl+D): stop the program.
 			fmt.Println()
 			return
 		}
 
 		switch choice {
 		case "1":
-			library.Run(in)
+			library.Run(reader)
 		case "2":
 			shapes.Run()
 		case "3":
 			company.Run()
 		case "4":
-			bank.Run(in)
+			bank.Run(reader)
 		case "0":
 			fmt.Println("Bye!")
 			return

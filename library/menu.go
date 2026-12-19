@@ -6,7 +6,6 @@ import (
 	"strings"
 )
 
-
 func Run(reader *bufio.Reader) {
 	lib := NewLibrary()
 
@@ -63,7 +62,6 @@ func Run(reader *bufio.Reader) {
 		}
 	}
 }
-
 
 func readLine(reader *bufio.Reader, prompt string) (string, bool) {
 	fmt.Print(prompt)
