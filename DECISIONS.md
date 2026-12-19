@@ -1,8 +1,5 @@
 # DECISIONS
 
-> DRAFT — rewrite every answer in your own words before submitting.
-> Prompt 5 must describe what really happened at your checkpoint.
-
 ## 1. Why a map for books and a slice for transactions?
 
 In `library/library.go` the `Library` struct keeps `books map[string]Book`, because every
@@ -45,8 +42,13 @@ The map stays, because `BorrowBook` and `ReturnBook` still need fast lookup by I
 
 ## 5. Checkpoint
 
-TODO — write what really happened, for example:
-- Reviewer: <name> (or "self-check: I missed the practice and ran the 5 checks myself").
-- Check 1–4 results: ...
-- Clearest / least clear name the reviewer picked, and why: ...
-- What I changed after it (and in which commit), or why I changed nothing.
+There was no checkpoint at the week 2 practice (the teacher cancelled it),
+so I did a self-check. Checks 1–4 passed: go run . started, go vet ./...
+printed nothing, adding B1 twice gave "book with ID B1 already exists",
+borrowing B7 gave "book B7 not found", the 3-4-5 triangle printed 6.00 and
+12.00, and the bank refused a deposit of 0 and a withdrawal of 50 with
+balance 0; the history showed only successful operations.
+Clearest name: BorrowBook, it says exactly what the method does.
+Least clear name: `in` in library/menu.go and bank/menu.go, it does not say
+it is a reader of user input. I renamed it to `reader` in the commit
+"rename in to reader after self-check".
